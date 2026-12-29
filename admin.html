@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trang Quản Trị - Hệ Thống Sổ Đoàn Khoa QLĐĐ & BĐS</title>
+  <title>Trang Quản Trị - Hệ Thống Sổ Đoàn Khoa QLĐĐ &amp; BĐS</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- Thư viện Flatpickr ép chuẩn định dạng 24 giờ -->
@@ -14,106 +14,290 @@
   <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
-    body { background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow-x: hidden; }
-    .top-nav { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 10px 24px 10px 36px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
-    .brand-title { font-weight: 700; font-size: 16px; color: #1f2937; }
-    .status-banner { background: #0f5132; color: #fff; padding: 8px 24px 8px 36px; font-size: 13px; }
-    .panel-box { background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); margin-bottom: 20px; border: 1px solid #eef2f6; }
+    :root {
+      --primary-green: #0d7a52;
+      --primary-green-dark: #095c3e;
+      --soft-bg: #eef5f2;
+    }
+
+    body {
+      background: linear-gradient(180deg, #e9f3ef 0%, #f4f7f6 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1040;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #d1e7dd;
+      padding: 10px 24px 10px 36px;
+      box-shadow: 0 4px 16px rgba(13, 122, 82, 0.08);
+    }
+    .brand-title { font-weight: 700; font-size: 16px; color: #0f172a; }
+    .status-banner {
+      background: linear-gradient(135deg, var(--primary-green), #129164);
+      color: #fff;
+      padding: 8px 24px 8px 36px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(13, 122, 82, 0.15);
+    }
+    .panel-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+    }
     .swal2-popup { border-radius: 20px !important; font-family: 'Segoe UI', sans-serif !important; }
 
-    .form-control, .form-select { border-radius: 12px !important; padding-left: 12px; padding-right: 12px; }
+    .form-control, .form-select {
+      border-radius: 12px !important;
+      padding-left: 12px;
+      padding-right: 12px;
+      border-color: #cbd5e1;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary-green);
+      box-shadow: 0 0 0 3px rgba(13, 122, 82, 0.14);
+    }
     .form-control[readonly].flatpickr-input { background-color: #ffffff; cursor: pointer; }
     .form-control:disabled, .form-control[disabled].flatpickr-input { background-color: #e9ecef !important; cursor: not-allowed; }
     .btn { border-radius: 12px !important; transition: all 0.2s ease; }
     .btn-pill-soft {
-      border-radius: 50px !important; padding: 6px 15px !important; font-weight: 600 !important;
-      font-size: 13px !important; display: inline-flex; align-items: center; gap: 6px;
+      border-radius: 50px !important;
+      padding: 6px 15px !important;
+      font-weight: 600 !important;
+      font-size: 13px !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .btn-refresh-soft { background-color: #f1f5f9; color: #1e293b; border: 1px solid #e2e8f0; }
+    .btn-refresh-soft { background-color: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
     .btn-refresh-soft:hover { background-color: #e2e8f0; color: #0f172a; }
-    .btn-student-soft { background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
-    .btn-student-soft:hover { background-color: #dbeafe; color: #1e40af; }
+    .btn-student-soft { background-color: #ecfdf5; color: var(--primary-green); border: 1.5px solid #a7d7c5; }
+    .btn-student-soft:hover { background-color: var(--primary-green); color: #ffffff; border-color: var(--primary-green); }
 
     .admin-user-pill {
-      display: inline-flex; align-items: center; background-color: #ecfdf5; border: 1px solid #a7f3d0;
-      border-radius: 50px; padding: 5px 14px; font-size: 13px; font-weight: 700; color: #064e3b;
-      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.08);
+      display: inline-flex;
+      align-items: center;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 50px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #064e3b;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.1);
     }
-    .admin-user-pill .g-icon { color: #059669; font-weight: 800; margin-right: 7px; font-size: 14px; }
+    .admin-user-pill .g-icon { color: var(--primary-green); font-weight: 800; margin-right: 7px; font-size: 14px; }
     .admin-user-pill .pill-divider { width: 1px; height: 16px; background-color: #6ee7b7; margin: 0 10px; }
     .btn-logout-icon {
-      background: transparent; border: none; color: #ef4444; padding: 2px 4px; border-radius: 50%;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
+      background: transparent;
+      border: none;
+      color: #ef4444;
+      padding: 2px 4px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
     }
     .btn-logout-icon:hover { background-color: #fee2e2; color: #dc2626; transform: scale(1.12); }
 
-    .table-responsive { border-radius: 14px; overflow-x: auto; overflow-y: auto; border: 1px solid #e5e7eb; }
+    /* Nút chữ i cố định góc dưới bên trái */
+    .btn-info-fixed {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 1050;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--primary-green);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 17px;
+      box-shadow: 0 4px 14px rgba(13, 122, 82, 0.35);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-info-fixed:hover {
+      background: var(--primary-green-dark);
+      transform: scale(1.08);
+    }
+
+    /* Hộp thông tin tác giả */
+    .author-info-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.75;
+      color: #1e293b;
+    }
+    .author-info-card a {
+      color: var(--primary-green);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .author-info-card a:hover { text-decoration: underline; }
+
+    .table-responsive { border-radius: 14px; overflow-x: auto; overflow-y: auto; border: 1px solid #e2e8f0; }
     .table { margin-bottom: 0; }
+    .table thead th { font-weight: 700; color: #1e293b; vertical-align: middle; }
     .badge { border-radius: 50px !important; padding: 5px 11px; font-weight: 600; }
 
     .stat-card-modern {
-      border-radius: 18px; padding: 18px 20px; color: #ffffff; display: flex;
-      justify-content: space-between; align-items: center; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-      transition: transform 0.2s ease; height: 100%;
+      border-radius: 18px;
+      padding: 18px 20px;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      height: 100%;
     }
-    .stat-card-modern:hover { transform: translateY(-3px); }
-    .stat-grad-green { background: linear-gradient(135deg, #00b074 0%, #059669 100%); }
-    .stat-grad-orange { background: linear-gradient(135deg, #ff8c00 0%, #ff3d00 100%); }
-    .stat-grad-blue { background: linear-gradient(135deg, #3b66f5 0%, #6324eb 100%); }
-    .stat-grad-purple { background: linear-gradient(135deg, #9800f0 0%, #c000db 100%); }
+    .stat-card-modern:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14); }
+    .stat-grad-green { background: linear-gradient(135deg, var(--primary-green) 0%, #129164 100%); }
+    .stat-grad-orange { background: linear-gradient(135deg, #ff8c00 0%, #ea580c 100%); }
+    .stat-grad-blue { background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%); }
+    .stat-grad-purple { background: linear-gradient(135deg, #9333ea 0%, #c026d3 100%); }
     .stat-card-title { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; opacity: 0.95; }
     .stat-card-value { font-size: 32px; font-weight: 800; line-height: 1.15; margin: 4px 0 8px 0; }
     .stat-card-pill { display: inline-block; background: rgba(255, 255, 255, 0.22); padding: 4px 12px; border-radius: 50px; font-size: 11.5px; font-weight: 600; }
     .stat-card-icon { font-size: 36px; opacity: 0.92; margin-left: 12px; }
 
     .login-overlay {
-      position: fixed; inset: 0; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px;
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #064e3b 0%, #0d7a52 45%, #0f172a 100%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
     .login-portal-card {
-      background: #ffffff; width: 100%; max-width: 420px; border-radius: 24px;
-      padding: 30px 28px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .hover-sidebar-zone {
-      position: fixed; top: 0; left: 0; height: 100vh; width: 22px; z-index: 2500;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 22px;
+      z-index: 2500;
       transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .hover-sidebar-zone:hover { width: 300px; }
     .sidebar-edge-handle {
-      position: absolute; top: 0; left: 0; width: 14px; height: 100%;
-      background: linear-gradient(180deg, #0f172a, #1d4ed8, #059669);
-      box-shadow: 2px 0 8px rgba(15, 23, 42, 0.35); border-top-right-radius: 10px; border-bottom-right-radius: 10px;
-      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10px; cursor: pointer;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 14px;
+      height: 100%;
+      background: linear-gradient(180deg, #0f172a, var(--primary-green), #129164);
+      box-shadow: 2px 0 8px rgba(15, 23, 42, 0.35);
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 10px;
+      cursor: pointer;
     }
     .hover-sidebar-zone:hover .sidebar-edge-handle { opacity: 0; pointer-events: none; }
     .blue-sidebar-drawer {
-      position: absolute; top: 0; left: 0; width: 300px; height: 100vh;
-      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%); color: #fff; padding: 20px 14px;
-      border-top-right-radius: 22px; border-bottom-right-radius: 22px; box-shadow: 8px 0 28px rgba(15, 23, 42, 0.45);
-      transform: translateX(-100%); transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-      display: flex; flex-direction: column; overflow-y: auto;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 300px;
+      height: 100vh;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 20px 14px;
+      border-top-right-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 8px 0 28px rgba(15, 23, 42, 0.45);
+      transform: translateX(-100%);
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
     }
     .hover-sidebar-zone:hover .blue-sidebar-drawer { transform: translateX(0); }
     .sidebar-header-title {
-      font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.6px;
-      padding: 6px 10px 14px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      margin-bottom: 14px; display: flex; align-items: center; gap: 9px; color: #f8fafc;
+      font-weight: 800;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 6px 10px 14px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #f8fafc;
     }
     .sidebar-nav-btn {
-      width: 100%; text-align: left; color: #ffffff; border: 2px solid transparent; border-radius: 16px;
-      padding: 12px 14px; margin-bottom: 12px; font-size: 13.5px; font-weight: 700; display: flex;
-      align-items: center; gap: 11px; transition: all 0.22s ease; cursor: pointer; opacity: 0.88;
+      width: 100%;
+      text-align: left;
+      color: #ffffff;
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: all 0.22s ease;
+      cursor: pointer;
+      opacity: 0.88;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
     .sidebar-nav-btn:hover, .sidebar-nav-btn.active {
-      opacity: 1; border-color: #ffffff; transform: translateX(5px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+      opacity: 1;
+      border-color: #ffffff;
+      transform: translateX(5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
     }
     .sidebar-nav-btn .nav-icon-badge {
-      width: 32px; height: 32px; border-radius: 10px; background: rgba(255, 255, 255, 0.24);
-      display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
     }
-    .nav-color-1 { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+    .nav-color-1 { background: linear-gradient(135deg, var(--primary-green) 0%, #059669 100%); }
     .nav-color-2 { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
     .nav-color-3 { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
     .nav-color-4 { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); }
@@ -125,22 +309,24 @@
       background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
       border: 1.5px solid #86efac;
       border-radius: 16px;
-      padding: 14px 18px;
+      padding: 16px 20px;
       margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(13, 122, 82, 0.06);
     }
     .global-hen-bar {
       background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
       border: 1.5px solid #93c5fd;
       border-radius: 16px;
-      padding: 14px 18px;
+      padding: 16px 20px;
       margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.06);
     }
 
     .a4-preview-frame {
       width: 100%;
       max-width: 310px;
       aspect-ratio: 210 / 297;
-      border: 2px dashed #059669;
+      border: 2px dashed var(--primary-green);
       background: #ecfdf5;
       margin: 0 auto;
       display: flex;
@@ -148,7 +334,7 @@
       justify-content: center;
       overflow: hidden;
       border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     }
     .a4-preview-frame img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -168,6 +354,17 @@
       font-weight: bold;
       text-align: center;
       background-color: #f8fafc;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      padding: 6px 16px 26px 16px;
+    }
+
+    @media (max-width: 576px) {
+      .btn-info-fixed { bottom: 14px; left: 14px; width: 34px; height: 34px; font-size: 15px; }
     }
 
     @page {
@@ -226,14 +423,19 @@
 </head>
 <body>
 
+  <!-- Nút chữ i cố định góc dưới bên trái -->
+  <button type="button" class="btn-info-fixed no-print" onclick="showAuthorInfo()" title="Thông tin tác giả">
+    i
+  </button>
+
   <!-- MÀN HÌNH ĐĂNG NHẬP -->
   <div id="login-screen" class="login-overlay">
     <div class="login-portal-card">
       <div class="text-center mb-3">
         <div class="d-flex justify-content-center gap-2 mb-2">
-          <img src="https://lh3.googleusercontent.com/d/1MwYCHSnjLRJJXb3B15A99RMeVRevMBrk" style="height: 44px;">
-          <img src="https://lh3.googleusercontent.com/d/1WwszXbv3BdV1Rh1HznXIkg_WLz1k5n6z" style="height: 44px;">
-          <img src="https://lh3.googleusercontent.com/d/1LDp2Qz_uaG-JFwjt7XD8wFzAzidqhTrI" style="height: 44px;">
+          <img src="https://lh3.googleusercontent.com/d/1MwYCHSnjLRJJXb3B15A99RMeVRevMBrk" style="height: 44px;" alt="Logo Đoàn">
+          <img src="https://lh3.googleusercontent.com/d/1WwszXbv3BdV1Rh1HznXIkg_WLz1k5n6z" style="height: 44px;" alt="Logo Khoa">
+          <img src="https://lh3.googleusercontent.com/d/1LDp2Qz_uaG-JFwjt7XD8wFzAzidqhTrI" style="height: 44px;" alt="Logo Hội">
         </div>
         <h6 class="fw-bold text-dark mb-1">ĐĂNG NHẬP QUẢN TRỊ SỔ ĐOÀN</h6>
         <p class="text-muted small mb-0">Đoàn khoa Quản lý đất đai và Bất động sản</p>
@@ -252,7 +454,7 @@
           <input class="form-check-input" type="checkbox" id="remember-me-chk" checked>
           <label class="form-check-label small text-secondary fw-semibold" for="remember-me-chk">Ghi nhớ đăng nhập trên thiết bị này</label>
         </div>
-        <button type="submit" class="btn btn-success w-100 fw-bold py-2">
+        <button type="submit" class="btn btn-success w-100 fw-bold py-2" style="background: var(--primary-green); border: none;">
           <i class="fas fa-sign-in-alt me-1"></i> Xác nhận Đăng nhập
         </button>
       </form>
@@ -261,7 +463,7 @@
   </div>
 
   <!-- THANH MENU BÊN TRÁI -->
-  <div class="hover-sidebar-zone" title="Đưa chuột vào đây để mở Danh mục Quản lý">
+  <div class="hover-sidebar-zone no-print" title="Đưa chuột vào đây để mở Danh mục Quản lý">
     <div class="sidebar-edge-handle"><i class="fas fa-chevron-right"></i></div>
     <div class="blue-sidebar-drawer">
       <div class="sidebar-header-title"><i class="fas fa-bars"></i> Danh mục Sổ Đoàn</div>
@@ -289,12 +491,12 @@
   </div>
 
   <!-- Thanh điều hướng trên cùng -->
-  <div class="top-nav d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <div class="top-nav d-flex justify-content-between align-items-center flex-wrap gap-2 no-print">
     <div class="d-flex align-items-center gap-2 flex-wrap">
-      <img src="https://lh3.googleusercontent.com/d/1WwszXbv3BdV1Rh1HznXIkg_WLz1k5n6z" style="height: 36px;">
+      <img src="https://lh3.googleusercontent.com/d/1WwszXbv3BdV1Rh1HznXIkg_WLz1k5n6z" style="height: 38px;" alt="Logo Khoa">
       <div>
         <div class="brand-title" id="admin-welcome-banner">Hệ thống Quản lý Sổ Đoàn - Khoa QLĐĐ &amp; BĐS</div>
-        <span class="badge bg-success mt-1" id="current-section-label">ĐK Chuyển sinh hoạt Đoàn</span>
+        <span class="badge mt-1" style="background: var(--primary-green);" id="current-section-label">ĐK Chuyển sinh hoạt Đoàn</span>
       </div>
     </div>
 
@@ -320,11 +522,11 @@
   </div>
 
   <!-- Banner hướng dẫn -->
-  <div class="status-banner d-flex justify-content-between flex-wrap gap-2">
+  <div class="status-banner d-flex justify-content-between flex-wrap gap-2 no-print">
     <span><i class="fas fa-mouse-pointer me-1"></i> Rê chuột vào mép trái màn hình để chuyển nhanh giữa ĐK Chuyển sinh hoạt, Quản lý Sổ Đoàn các Khóa, Sổ lạc và Quản trị viên</span>
   </div>
 
-  <div class="container-fluid ps-4 pe-4 py-3">
+  <div class="container-fluid ps-4 pe-4 py-3 no-print">
     <!-- 4 THẺ THỐNG KÊ TỔNG QUAN -->
     <div class="row g-3 mb-4">
       <div class="col-xl-3 col-md-6">
@@ -377,10 +579,10 @@
       <!-- KHUNG 1: CẤU HÌNH THỜI GIAN MỞ ĐĂNG KÝ RÚT SỔ (CHUẨN 24H) -->
       <div class="reg-window-bar">
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-          <div class="fw-bold text-success">
+          <div class="fw-bold" style="color: var(--primary-green);">
             <i class="fas fa-hourglass-half me-1"></i> Cấu hình khung thời gian mở đăng ký rút Sổ Đoàn
           </div>
-          <span class="badge bg-success" id="reg-window-status-badge">Đang mở tự do</span>
+          <span class="badge" style="background: var(--primary-green);" id="reg-window-status-badge">Đang mở tự do</span>
         </div>
         <div class="row g-2 align-items-end">
           <div class="col-lg-3 col-md-6">
@@ -399,7 +601,7 @@
             <input type="text" id="cfg-reg-end" class="form-control form-control-sm" placeholder="dd/mm/yyyy HH:mm">
           </div>
           <div class="col-lg-3 col-md-6">
-            <button type="button" class="btn btn-success btn-sm fw-bold w-100 py-2" onclick="saveRegistrationWindow()">
+            <button type="button" class="btn btn-success btn-sm fw-bold w-100 py-2" style="background: var(--primary-green); border: none;" onclick="saveRegistrationWindow()">
               <i class="fas fa-save me-1"></i> Lưu khung thời gian
             </button>
           </div>
@@ -440,7 +642,7 @@
 
       <div class="panel-box">
         <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-          <h6 class="fw-bold text-success mb-0"><i class="fas fa-file-export me-1"></i> Danh sách Sinh viên Đăng ký Chuyển sinh hoạt Đoàn</h6>
+          <h6 class="fw-bold mb-0" style="color: var(--primary-green);"><i class="fas fa-file-export me-1"></i> Danh sách Sinh viên Đăng ký Chuyển sinh hoạt Đoàn</h6>
           <div class="d-flex align-items-center gap-2 flex-wrap">
             <button type="button" class="btn btn-primary btn-sm fw-bold px-3 d-none" id="btn-batch-print" onclick="openBatchPrintModal()">
               <i class="fas fa-users-cog me-1"></i> Lập Biên bản Danh sách (<span id="selected-dk-count">0</span>)
@@ -488,7 +690,7 @@
           </div>
 
           <div class="panel-box">
-            <h6 class="fw-bold text-success mb-2 small"><i class="fas fa-user-plus me-1"></i> Thêm lẻ Đoàn viên</h6>
+            <h6 class="fw-bold mb-2 small" style="color: var(--primary-green);"><i class="fas fa-user-plus me-1"></i> Thêm lẻ Đoàn viên</h6>
             <input type="text" id="sv-mssv" class="form-control form-control-sm mb-2" placeholder="MSSV *">
             <input type="text" id="sv-name" class="form-control form-control-sm mb-2" placeholder="Họ và tên *">
             <input type="text" id="sv-class" class="form-control form-control-sm mb-2" placeholder="Chi đoàn (VD: DH26QL) *">
@@ -501,7 +703,7 @@
               <option value="2026" selected>Khóa 2026</option>
               <option value="2027">Khóa 2027</option>
             </select>
-            <button type="button" class="btn btn-success btn-sm w-100 fw-bold" onclick="addStudent()">Thêm Đoàn viên</button>
+            <button type="button" class="btn btn-success btn-sm w-100 fw-bold" style="background: var(--primary-green); border: none;" onclick="addStudent()">Thêm Đoàn viên</button>
           </div>
         </div>
 
@@ -519,7 +721,7 @@
                 </select>
                 <input type="text" id="search-sv" class="form-control form-control-sm" style="width: 220px;" placeholder="Tìm MSSV, Họ tên, Lớp..." onkeyup="renderStudentGroupTable()">
               </div>
-              <span class="badge bg-success" id="sv-count-badge">Hiển thị: 0 SV</span>
+              <span class="badge" style="background: var(--primary-green);" id="sv-count-badge">Hiển thị: 0 SV</span>
             </div>
             <div class="table-responsive" style="max-height: 560px;">
               <table class="table table-sm table-bordered table-hover small align-middle text-center">
@@ -661,6 +863,10 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="footer-note no-print">
+    Đoàn khoa Quản lý đất đai và Bất động sản - Trường Đại học Nông Lâm TP. Hồ Chí Minh
   </div>
 
   <!-- MODAL ĐẶT LỊCH HẸN RIÊNG CHO TỪNG SINH VIÊN (TỪ GIỜ ĐẾN GIỜ) -->
@@ -812,7 +1018,7 @@
   <div class="modal fade" id="cameraModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
       <div class="modal-content" style="border-radius: 20px;">
-        <div class="modal-header bg-success text-white" style="border-top-left-radius: 20px; border-top-right-radius: 20px;">
+        <div class="modal-header text-white" style="background: var(--primary-green); border-top-left-radius: 20px; border-top-right-radius: 20px;">
           <h6 class="modal-title fw-bold"><i class="fas fa-camera me-2"></i>Chụp / Tải Ảnh Sổ Đoàn &amp; Biên Bản (Khổ A4 Đứng)</h6>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
@@ -846,7 +1052,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
-          <button type="button" class="btn btn-success btn-sm fw-bold px-4" id="btnSavePhoto" disabled onclick="uploadCapturedPhoto()">
+          <button type="button" class="btn btn-success btn-sm fw-bold px-4" style="background: var(--primary-green); border: none;" id="btnSavePhoto" disabled onclick="uploadCapturedPhoto()">
             <i class="fas fa-cloud-upload-alt me-1"></i> Lưu ảnh lên Drive &amp; Sheet
           </button>
         </div>
@@ -904,10 +1110,10 @@
           </p>
           <div id="bbStudentSectionBody">
             <p style="text-indent: 1.0cm; text-align: justify; margin: 3pt 0;">
-              - Họ và tên: <strong id="bbHoTen"></strong>.
+- Họ và tên: <strong id="bbHoTen"></strong>.
             </p>
             <p style="text-indent: 1.0cm; text-align: justify; margin: 3pt 0;">
-              - Mã số sinh viên: <strong id="bbMssv"></strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Chi đoàn: <strong id="bbLop"></strong>.
+- Mã số sinh viên: <strong id="bbMssv"></strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Chi đoàn: <strong id="bbLop"></strong>.
             </p>
           </div>
 
@@ -918,16 +1124,16 @@
             Đoàn khoa Quản lý đất đai và Bất động sản tiến hành bàn giao cho đoàn viên:
           </p>
           <p style="text-indent: 1.0cm; text-align: justify; margin: 3pt 0;">
-            - Tên tài liệu: Sổ đoàn viên.
+- Tên tài liệu: Sổ đoàn viên.
           </p>
           <p id="bbSoLuongText" style="text-indent: 1.0cm; text-align: justify; margin: 3pt 0;">
-            - Số lượng: 01 (một) quyển.
+- Số lượng: 01 (một) quyển.
           </p>
           <p style="text-indent: 1.0cm; text-align: justify; margin: 3pt 0;">
-            - Tình trạng sổ: Nguyên vẹn, đầy đủ thông tin và dấu xác nhận.
+- Tình trạng sổ: Nguyên vẹn, đầy đủ thông tin và dấu xác nhận.
           </p>
           <p style="text-indent: 1.0cm; text-align: justify; margin: 3pt 0;">
-            - Mục đích bàn giao: Phục vụ việc thực hiện thủ tục chuyển sinh hoạt Đoàn theo quy định.
+- Mục đích bàn giao: Phục vụ việc thực hiện thủ tục chuyển sinh hoạt Đoàn theo quy định.
           </p>
 
           <p style="font-size: 14pt; font-weight: bold; text-align: left; text-indent: 1.0cm; margin-top: 10pt; margin-bottom: 4pt;">
@@ -968,7 +1174,7 @@
           <button type="button" class="btn btn-primary btn-sm fw-bold px-3" onclick="promptSignerAndExportWord()">
             <i class="fas fa-file-word me-1"></i> Xuất Word (.doc)
           </button>
-          <button type="button" class="btn btn-success btn-sm fw-bold px-4" onclick="promptSignerAndPrint()">
+          <button type="button" class="btn btn-success btn-sm fw-bold px-4" style="background: var(--primary-green); border: none;" onclick="promptSignerAndPrint()">
             <i class="fas fa-print me-1"></i> In Biên Bản (A4)
           </button>
         </div>
@@ -997,6 +1203,23 @@
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return await res.json();
+    }
+
+    function showAuthorInfo() {
+      Swal.fire({
+        icon: 'info',
+        title: 'THÔNG TIN TÁC GIẢ',
+        html: `
+          <div class="author-info-card">
+            <div><b>Họ và tên:</b> Huỳnh Quốc Việt</div>
+            <div><b>MSSV:</b> 24124226</div>
+            <div><b>Chức vụ:</b> Phó Bí thư Đoàn khoa Quản lý đất đai và Bất động sản</div>
+            <div><b>Email:</b> <a href="mailto:viethuynh@tuoitrenonglam.com">viethuynh@tuoitrenonglam.com</a></div>
+          </div>
+        `,
+        confirmButtonText: 'OK',
+        confirmButtonColor: '#0d7a52'
+      });
     }
 
     // Các bộ chọn ngày giờ chuẩn 24 giờ (Flatpickr)
@@ -1076,7 +1299,7 @@
     }
 
     function toast(icon, title, text = '') {
-      Swal.fire({ icon, title, text, confirmButtonColor: '#0f5132', confirmButtonText: 'Đóng' });
+      Swal.fire({ icon, title, text, confirmButtonColor: '#0d7a52', confirmButtonText: 'Đóng' });
     }
 
     // ==================== CẤU HÌNH KHUNG THỜI GIAN ĐĂNG KÝ (24H) ====================
@@ -1102,12 +1325,15 @@
       const badge = document.getElementById('reg-window-status-badge');
       if (!cfg.isRestricted) {
         badge.className = 'badge bg-success';
+        badge.style.background = '#0d7a52';
         badge.innerText = 'Đang mở tự do (Không giới hạn)';
       } else if (cfg.allowed) {
         badge.className = 'badge bg-primary';
+        badge.style.background = '';
         badge.innerText = cfg.statusMessage;
       } else {
         badge.className = 'badge bg-danger';
+        badge.style.background = '';
         badge.innerText = cfg.statusMessage;
       }
 
@@ -1737,10 +1963,10 @@
 
       document.getElementById('bbStudentSectionBody').innerHTML = `
         <p style="text-indent: 1.0cm; text-align: justify; margin: 3pt 0;">
-          - Họ và tên: <strong id="bbHoTen">${hoTen}</strong>.
+- Họ và tên: <strong id="bbHoTen">${hoTen}</strong>.
         </p>
         <p style="text-indent: 1.0cm; text-align: justify; margin: 3pt 0;">
-          - Mã số sinh viên: <strong id="bbMssv">${mssv}</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Chi đoàn: <strong id="bbLop">${lop}</strong>.
+- Mã số sinh viên: <strong id="bbMssv">${mssv}</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Chi đoàn: <strong id="bbLop">${lop}</strong>.
         </p>
       `;
 
@@ -1821,7 +2047,7 @@
         },
         inputPlaceholder: '-- Chọn người ký xác nhận --',
         showCancelButton: true,
-        confirmButtonColor: '#0f5132',
+        confirmButtonColor: '#0d7a52',
         confirmButtonText: 'Xác nhận',
         cancelButtonText: 'Hủy',
         inputValidator: (value) => {
