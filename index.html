@@ -299,7 +299,7 @@
     <button type="button" class="btn-refresh-fixed" onclick="resetStudentPortal()" title="Làm mới trang">
       <i class="fas fa-sync-alt"></i> Làm mới
     </button>
-    <button type="button" class="btn-admin-fixed" onclick="openAdminPage()" title="Trang Quản trị (Cán bộ Đoàn)">
+    <button type="button" class="btn-admin-fixed" onclick="openAdminPage()" title="Trang Quản trị">
       <i class="fas fa-user-shield"></i> Trang Quản trị
     </button>
   </div>
@@ -672,18 +672,3 @@
   </script>
 </body>
 </html>
-```[cite: 20]
-
----
-
-### 2. Tệp `admin.html` (đồng bộ từ `admin_3.txt`)
-
-Chỉ đổi đúng **3 chỗ** trong `admin_3.txt` là đồng bộ 100% với bộ 1–3 (những phần bảng, modal, JS Flatpickr, in/xuất Word A4 giữ nguyên hoàn toàn):
-
-1. **Trong `:root`**, đổi màu chủ đạo sang `#0f5132` / `#059669`:
-```css
-:root {
-  --primary-green: #0f5132;
-  --primary-green-dark: #064e3b;
-  --soft-bg: #ecfdf5;
-}
