@@ -9,13 +9,13 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
     :root {
-      --primary-green: #0d7a52;
-      --primary-green-dark: #095c3e;
-      --soft-bg: #eef5f2;
+      --primary-green: #0f5132;
+      --primary-green-light: #059669;
+      --primary-green-dark: #064e3b;
     }
 
     body {
-      background: linear-gradient(180deg, #e9f3ef 0%, #f4f7f6 100%);
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       min-height: 100vh;
       display: flex;
@@ -23,29 +23,28 @@
       padding-top: 16px;
     }
 
-    /* Nút Trang Quản trị cố định góc trên bên phải */
     .floating-top-actions {
       position: fixed;
       top: 14px;
       right: 18px;
-      z-index: 1050;
+      z-index: 2000;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-.btn-admin-fixed {
+    .btn-admin-fixed {
       background: #ffffff;
-      color: #0d7a52;
-      border: 1px solid #0d7a52;
-      padding: 8px 18px;
-      border-radius: 50px;
+      color: var(--primary-green);
+      border: 1.5px solid var(--primary-green);
+      padding: 6px 15px;
+      border-radius: 50px !important;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 13.5px;
+      gap: 7px;
+      font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 4px 14px rgba(13, 122, 82, 0.12);
+      box-shadow: 0 4px 12px rgba(15, 81, 50, 0.14);
       transition: all 0.2s ease;
       white-space: nowrap;
       text-decoration: none;
@@ -53,64 +52,59 @@
     }
     .btn-admin-fixed:hover {
       background: #ecfdf5;
-      color: #095c3e;
-      border-color: #095c3e;
-      box-shadow: 0 6px 16px rgba(13, 122, 82, 0.18);
+      color: var(--primary-green-dark);
+      border-color: var(--primary-green-dark);
       transform: translateY(-1px);
     }
 
     .btn-refresh-fixed {
       background: #ffffff;
-      color: #334155;
-      border: 1.5px solid #cbd5e1;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 6px 13px;
+      border-radius: 50px !important;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 6px;
       font-size: 13px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(15, 81, 50, 0.1);
       transition: all 0.2s ease;
+      white-space: nowrap;
+      cursor: pointer;
     }
     .btn-refresh-fixed:hover {
       background: #f1f5f9;
       color: var(--primary-green);
       border-color: var(--primary-green);
-      transform: rotate(25deg);
     }
 
-    /* Nút chữ i cố định góc dưới bên trái */
-    .btn-info-fixed {
+    .author-info-btn {
       position: fixed;
-      bottom: 18px;
+      bottom: 16px;
       left: 18px;
-      z-index: 1050;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--primary-green);
-      color: #ffffff;
-      border: 2px solid #ffffff;
-      display: flex;
+      width: 34px;
+      height: 34px;
+      border-radius: 50% !important;
+      background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-light) 100%);
+      color: #fff;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(15, 81, 50, 0.35);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: Georgia, serif;
-      font-weight: 700;
-      font-size: 17px;
-      box-shadow: 0 4px 14px rgba(13, 122, 82, 0.35);
-      transition: all 0.2s ease;
+      font-size: 14px;
       cursor: pointer;
+      z-index: 2000;
+      transition: transform 0.2s ease;
     }
-    .btn-info-fixed:hover {
-      background: var(--primary-green-dark);
-      transform: scale(1.08);
+    .author-info-btn:hover {
+      transform: scale(1.12);
     }
 
-    /* Bộ 3 Logo */
     .org-branding {
       text-align: center;
-      padding: 28px 12px 10px 12px;
+      padding: 34px 12px 8px 12px;
       max-width: 640px;
       margin: 0 auto;
     }
@@ -118,7 +112,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       margin-bottom: 10px;
     }
     .logo-row img {
@@ -126,31 +120,33 @@
       width: auto;
       object-fit: contain;
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
+      transition: transform 0.2s;
     }
-    .org-line-1 { font-weight: 700; font-size: 12px; color: #334155; text-transform: uppercase; letter-spacing: 0.3px; }
-    .org-line-2 { font-weight: 800; font-size: 13.5px; color: var(--primary-green); text-transform: uppercase; letter-spacing: 0.2px; }
+    .logo-row img:hover {
+      transform: scale(1.06);
+    }
+    .org-line-1 { font-weight: 700; font-size: 12.5px; color: #1e293b; text-transform: uppercase; }
+    .org-line-2 { font-weight: 800; font-size: 13.5px; color: var(--primary-green); text-transform: uppercase; }
 
-    /* Container chính */
     .main-container {
       max-width: 720px;
       width: 100%;
-      margin: 12px auto 36px auto;
-      padding: 0 16px;
+      margin: 14px auto 32px auto;
+      padding: 0 14px;
       flex: 1;
     }
 
-    /* Khung thẻ chính giống mẫu */
     .portal-card {
       background: #ffffff;
-      border-radius: 16px;
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-      border: 1px solid #e2e8f0;
+      box-shadow: 0 12px 32px rgba(15, 81, 50, 0.1);
+      border: 1px solid #d1fae5;
       margin-bottom: 20px;
     }
 
     .card-hero-header {
-      background: linear-gradient(135deg, var(--primary-green), #129164);
+      background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-light) 100%);
       color: #ffffff;
       padding: 20px 24px;
       display: flex;
@@ -191,7 +187,7 @@
     .notice-box {
       background: linear-gradient(135deg, #ecfdf5, #d1fae5);
       border: 1px solid #6ee7b7;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 12px 16px;
       margin-bottom: 16px;
       font-size: 12.5px;
@@ -200,7 +196,7 @@
     .student-summary-banner {
       background: #f8fafc;
       border: 1.5px solid var(--primary-green);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 12px 16px;
       margin-bottom: 16px;
       font-size: 14px;
@@ -214,61 +210,61 @@
       display: block;
     }
     .form-control, .form-select {
-      border-radius: 10px !important;
+      border-radius: 12px !important;
       border: 1px solid #cbd5e1;
       padding: 10px 14px;
       font-size: 14px;
     }
     .form-control:focus, .form-select:focus {
       border-color: var(--primary-green);
-      box-shadow: 0 0 0 3px rgba(13, 122, 82, 0.14);
+      box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.14);
+    }
+    .btn {
+      border-radius: 12px !important;
+      transition: all 0.2s ease;
     }
     .btn-search-main {
       background: var(--primary-green);
       color: #ffffff;
       border: none;
-      border-radius: 0 10px 10px 0 !important;
+      border-radius: 0 12px 12px 0 !important;
       font-weight: 700;
       font-size: 14px;
       padding: 0 22px;
-      transition: background 0.2s;
     }
     .btn-search-main:hover {
       background: var(--primary-green-dark);
       color: #ffffff;
     }
     .input-group .form-control {
-      border-radius: 10px 0 0 10px !important;
+      border-radius: 12px 0 0 12px !important;
     }
     .btn-action {
-      background: var(--primary-green);
+      background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-light) 100%);
       border: none;
-      padding: 12px;
+      padding: 13px;
       font-size: 15px;
-      border-radius: 10px;
-      transition: background 0.2s;
+      border-radius: 12px !important;
     }
     .btn-action:hover {
-      background: var(--primary-green-dark);
+      filter: brightness(0.95);
     }
 
     .footer-note {
       text-align: center;
       font-size: 12px;
       color: #64748b;
-      padding: 10px 16px 24px 16px;
+      padding: 8px 16px 24px 16px;
     }
 
-    /* Hộp thông tin tác giả */
     .author-info-card {
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.7;
+      padding: 10px 14px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 12px;
-      padding: 14px 18px;
-      text-align: left;
-      font-size: 14px;
-      line-height: 1.75;
-      color: #1e293b;
     }
     .author-info-card a {
       color: var(--primary-green);
@@ -280,39 +276,38 @@
     }
 
     .swal2-popup {
-      border-radius: 18px !important;
+      border-radius: 20px !important;
       font-family: 'Segoe UI', sans-serif !important;
     }
 
     @media (max-width: 576px) {
-      .org-branding { padding-top: 58px; }
+      .org-branding { padding-top: 62px; }
+      .logo-row { gap: 8px; }
+      .logo-row img { height: 46px; }
+      .org-line-1 { font-size: 11.5px; }
+      .org-line-2 { font-size: 12.5px; }
       .card-hero-header { flex-direction: column; align-items: flex-start; padding: 16px 18px; }
       .card-inner-body { padding: 18px; }
-      .floating-top-actions { top: 10px; right: 10px; }
-      .btn-admin-fixed { font-size: 12px; padding: 6px 12px; }
-      .btn-info-fixed { bottom: 14px; left: 14px; width: 34px; height: 34px; font-size: 15px; }
+      .floating-top-actions { top: 10px; right: 10px; gap: 6px; }
+      .btn-refresh-fixed, .btn-admin-fixed { font-size: 12px; padding: 5px 10px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Nút Làm mới & Trang Quản trị cố định góc trên bên phải -->
   <div class="floating-top-actions">
     <button type="button" class="btn-refresh-fixed" onclick="resetStudentPortal()" title="Làm mới trang">
-      <i class="fas fa-sync-alt"></i>
+      <i class="fas fa-sync-alt"></i> Làm mới
     </button>
-    <button type="button" class="btn btn-sm btn-outline-success fw-bold admin-corner-btn" onclick="openAdminPage()" title="Trang Quản trị (Cán bộ Đoàn)">
-      <i class="fas fa-user-shield me-1"></i>
-      <span>Trang Quản trị (Cán bộ Đoàn)</span>
+    <button type="button" class="btn-admin-fixed" onclick="openAdminPage()" title="Trang Quản trị (Cán bộ Đoàn)">
+      <i class="fas fa-user-shield"></i> Trang Quản trị
     </button>
   </div>
 
-  <!-- Nút chữ i cố định góc dưới bên trái -->
-  <button type="button" class="btn-info-fixed" onclick="showAuthorInfo()" title="Thông tin tác giả">
-    i
+  <button type="button" class="author-info-btn" onclick="showAuthorInfo()" title="Thông tin tác giả">
+    <i class="fas fa-info"></i>
   </button>
 
-  <!-- Bộ 3 Logo -->
   <div class="org-branding">
     <div class="logo-row">
       <img src="https://lh3.googleusercontent.com/d/1MwYCHSnjLRJJXb3B15A99RMeVRevMBrk" alt="Logo Đoàn">
@@ -324,13 +319,9 @@
   </div>
 
   <div class="main-container">
-    <!-- THÔNG BÁO KHUNG THỜI GIAN ĐĂNG KÝ -->
     <div id="reg-window-banner" class="alert alert-info small rounded-4 shadow-sm d-none mb-2"></div>
-
-    <!-- THÔNG BÁO LỊCH HẸN NHẬN SỔ CHUNG (NẾU CÓ) -->
     <div id="global-hen-banner" class="alert alert-primary small rounded-4 shadow-sm d-none mb-3 fw-semibold"></div>
 
-    <!-- KHUNG 1: DÒ THÔNG TIN SỔ ĐOÀN -->
     <div class="portal-card">
       <div class="card-hero-header">
         <div>
@@ -360,7 +351,6 @@
       </div>
     </div>
 
-    <!-- KHUNG 2: ĐĂNG KÝ CHUYỂN SINH HOẠT ĐOÀN -->
     <div class="portal-card d-none" id="register-card">
       <div class="card-hero-header">
         <div>
@@ -498,7 +488,7 @@
           </div>
         `,
         confirmButtonText: 'OK',
-        confirmButtonColor: '#0d7a52'
+        confirmButtonColor: '#0f5132'
       });
     }
 
@@ -525,7 +515,7 @@
       const kw = document.getElementById('search-input').value.trim();
       const box = document.getElementById('search-result-box');
       if (!kw) {
-        return Swal.fire({ icon: 'warning', title: 'Thiếu thông tin', text: 'Vui lòng nhập MSSV hoặc Họ tên để tra cứu!', confirmButtonColor: '#0d7a52' });
+        return Swal.fire({ icon: 'warning', title: 'Thiếu thông tin', text: 'Vui lòng nhập MSSV hoặc Họ tên để tra cứu!', confirmButtonColor: '#0f5132' });
       }
 
       document.getElementById('register-card').classList.add('d-none');
@@ -629,7 +619,7 @@
 
     function openRegisterForm(mssv, hoTen, lop, khoa) {
       if (currentRegWindow.allowed === false) {
-        return Swal.fire({ icon: 'warning', title: 'Ngoài thời gian đăng ký', text: currentRegWindow.statusMessage, confirmButtonColor: '#0d7a52' });
+        return Swal.fire({ icon: 'warning', title: 'Ngoài thời gian đăng ký', text: currentRegWindow.statusMessage, confirmButtonColor: '#0f5132' });
       }
       const card = document.getElementById('register-card');
       card.classList.remove('d-none');
@@ -667,7 +657,7 @@
               icon: 'success',
               title: 'Đăng ký thành công!',
               html: `Mã hồ sơ của bạn là: <b class="text-success fs-4">${res.maDon}</b>.<br>Thông báo đã được gửi đến Ban Chấp hành Đoàn khoa.${henInfo}`,
-              confirmButtonColor: '#0d7a52'
+              confirmButtonColor: '#0f5132'
             });
             document.getElementById('transferForm').reset();
             document.getElementById('register-card').classList.add('d-none');
@@ -682,3 +672,18 @@
   </script>
 </body>
 </html>
+```[cite: 20]
+
+---
+
+### 2. Tệp `admin.html` (đồng bộ từ `admin_3.txt`)
+
+Chỉ đổi đúng **3 chỗ** trong `admin_3.txt` là đồng bộ 100% với bộ 1–3 (những phần bảng, modal, JS Flatpickr, in/xuất Word A4 giữ nguyên hoàn toàn):
+
+1. **Trong `:root`**, đổi màu chủ đạo sang `#0f5132` / `#059669`:
+```css
+:root {
+  --primary-green: #0f5132;
+  --primary-green-dark: #064e3b;
+  --soft-bg: #ecfdf5;
+}
